@@ -19,6 +19,7 @@ import {
   readWebPage,
   sendSlackMessage,
   writeSlackMessage,
+  summarizeEmailsByPerson,
 } from '../../../functions';
 
 
@@ -76,6 +77,25 @@ export function getFunctionCatalog(dispatch: (action: ActionType) => void) {
                         payload,
                     });
                 },
+            },
+        ],
+        [
+            "summarizeEmailsByPerson",
+            {
+              description:
+                "Summarizes recent emails from a specific sender over a time window.",
+              implementation: async (context: Context, event?: MachineEvent, task?: string) => {
+                console.log("summarizeEmailsByPerson implementation called");
+                const result = await summarizeEmailsByPerson(context, event, task);
+                const payload = getPayload(context, result);
+                console.log(`summarizeEmailsByPerson returned: ${JSON.stringify(result)}`);
+                console.log("dispatching CONTINUE from summarizeEmailsByPerson");
+          
+                dispatch({
+                  type: "CONTINUE",
+                  payload,
+                });
+              },
             },
         ],
         [
